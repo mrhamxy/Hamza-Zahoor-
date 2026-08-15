@@ -1,0 +1,417 @@
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0a0e17;
+    --bg-2: #0f1420;
+    --surface: #141b2b;
+    --surface-2: #1a2334;
+    --border: #232d42;
+    --text: #e7edf5;
+    --muted: #8b98b0;
+    --accent: #22d3ee;
+    --accent-2: #818cf8;
+    --grad: linear-gradient(120deg, #818cf8 0%, #22d3ee 100%);
+  }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  .accent { color: var(--accent); }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 6vw;
+    background: rgba(10, 14, 23, 0.72);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo { font-weight: 800; font-size: 19px; letter-spacing: .5px; }
+  .logo span {
+    background: var(--grad);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .nav-links { display: flex; gap: 26px; flex-wrap: wrap; }
+  .nav-links a { color: var(--muted); font-size: 14px; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  header.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 6vw 80px;
+    overflow: hidden;
+  }
+  .blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .5; z-index: 0; }
+  .blob.a { width: 480px; height: 480px; background: #6366f1; top: -120px; right: -60px; }
+  .blob.b { width: 420px; height: 420px; background: #06b6d4; bottom: -140px; left: -80px; opacity:.35; }
+  .hero-inner { position: relative; z-index: 1; max-width: 820px; }
+  .eyebrow { color: var(--accent); font-weight: 600; letter-spacing: 2px; font-size: 13px; text-transform: uppercase; margin-bottom: 18px; }
+  .hero h1 { font-size: clamp(38px, 7vw, 68px); font-weight: 800; line-height: 1.05; letter-spacing: -1px; margin-bottom: 8px; }
+  .hero h1 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero .role { font-size: clamp(20px, 3vw, 28px); color: var(--text); font-weight: 600; margin-bottom: 22px; }
+  .hero p.lead { font-size: 18px; color: var(--muted); max-width: 620px; margin-bottom: 34px; }
+  .chips { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 36px; }
+  .chip { background: var(--surface); border: 1px solid var(--border); padding: 6px 14px; border-radius: 20px; font-size: 13px; color: var(--muted); }
+
+  .btn-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 26px; border-radius: 10px; font-weight: 600; font-size: 15px; transition: transform .18s, box-shadow .18s; }
+  .btn-primary { background: var(--grad); color: #0a0e17; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(34,211,238,.28); }
+  .btn-ghost { border: 1px solid var(--border); color: var(--text); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .socials { display: flex; gap: 8px; margin-left: 4px; }
+  .socials a { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 10px; color: var(--muted); transition: all .2s; }
+  .socials a:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
+  .socials svg { width: 19px; height: 19px; }
+
+  /* SECTIONS */
+  section { padding: 92px 6vw; max-width: 1100px; margin: 0 auto; }
+  .sec-head { margin-bottom: 44px; }
+  .sec-head .kicker { color: var(--accent); font-weight: 600; letter-spacing: 2px; font-size: 12px; text-transform: uppercase; }
+  .sec-head h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -.5px; margin-top: 8px; }
+  .sec-head .bar { width: 56px; height: 4px; background: var(--grad); border-radius: 4px; margin-top: 14px; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; align-items: start; }
+  .about-grid p { color: var(--muted); font-size: 17px; margin-bottom: 16px; }
+  .about-grid p strong { color: var(--text); font-weight: 600; }
+  .facts { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 26px; }
+  .fact { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+  .fact:last-child { border-bottom: none; }
+  .fact .k { color: var(--muted); }
+  .fact .v { color: var(--text); font-weight: 600; text-align: right; }
+
+  /* SKILLS */
+  .skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; }
+  .skill-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 26px; transition: transform .2s, border-color .2s; }
+  .skill-card:hover { transform: translateY(-4px); border-color: var(--accent-2); }
+  .skill-card h3 { font-size: 16px; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+  .skill-card h3 .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--grad); }
+  .tags { display: flex; flex-wrap: wrap; gap: 9px; }
+  .tag { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 6px 13px; border-radius: 8px; font-size: 13.5px; }
+
+  /* EXPERIENCE */
+  .timeline { position: relative; padding-left: 30px; }
+  .timeline::before { content: ''; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: var(--border); }
+  .tl-item { position: relative; margin-bottom: 34px; }
+  .tl-item::before { content: ''; position: absolute; left: -30px; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+  .tl-item:last-child { margin-bottom: 0; }
+  .tl-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; }
+  .tl-role { font-size: 18px; font-weight: 700; }
+  .tl-date { font-size: 13px; color: var(--accent); font-weight: 600; }
+  .tl-org { color: var(--muted); font-size: 15px; margin: 2px 0 10px; }
+  .tl-item p { color: var(--muted); font-size: 15.5px; }
+
+  /* PROJECTS */
+  .proj-note { background: rgba(129,140,248,.08); border: 1px dashed var(--accent-2); border-radius: 12px; padding: 14px 18px; margin-bottom: 30px; font-size: 14px; color: var(--muted); }
+  .proj-note strong { color: var(--accent-2); }
+  .proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  .proj-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: transform .2s, border-color .2s, box-shadow .2s; }
+  .proj-card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 16px 40px rgba(0,0,0,.35); }
+  .proj-banner { height: 120px; background: var(--grad); display: grid; place-items: center; }
+  .proj-banner svg { width: 46px; height: 46px; color: rgba(10,14,23,.85); }
+  .proj-body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
+  .proj-body h3 { font-size: 19px; margin-bottom: 10px; }
+  .proj-body p { color: var(--muted); font-size: 14.5px; flex: 1; margin-bottom: 16px; }
+  .proj-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
+  .proj-tags .tag { font-size: 12px; padding: 4px 10px; }
+  .proj-links { display: flex; gap: 18px; }
+  .proj-links a { font-size: 14px; font-weight: 600; color: var(--accent); display: inline-flex; align-items: center; gap: 6px; }
+  .proj-links a:hover { text-decoration: underline; }
+  .proj-links svg { width: 16px; height: 16px; }
+
+  /* EDUCATION */
+  .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+  .edu-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 26px; border-left: 4px solid transparent; border-image: var(--grad) 1; transition: transform .2s; }
+  .edu-card:hover { transform: translateY(-4px); }
+  .edu-card .deg { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+  .edu-card .uni { color: var(--muted); font-size: 15px; }
+  .edu-card .yr { color: var(--accent); font-size: 13px; font-weight: 600; margin-top: 10px; }
+
+  /* CONTACT */
+  .contact-wrap { text-align: center; max-width: 640px; margin: 0 auto; }
+  .contact-wrap p.sub { color: var(--muted); font-size: 18px; margin: 12px 0 32px; }
+  .contact-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-bottom: 36px; }
+  .c-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px 16px; transition: all .2s; }
+  .c-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .c-card svg { width: 24px; height: 24px; color: var(--accent); margin-bottom: 10px; }
+  .c-card .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  .c-card .val { font-size: 14px; word-break: break-word; margin-top: 4px; }
+
+  footer { text-align: center; padding: 40px 6vw; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
+
+  /* reveal animation */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 720px) {
+    .nav-links { display: none; }
+    .about-grid { grid-template-columns: 1fr; }
+    section { padding: 70px 7vw; }
+  }
+</style>
+
+<nav>
+  <div class="logo">Hamza<span>.</span></div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="blob a"></div>
+  <div class="blob b"></div>
+  <div class="hero-inner">
+    <div class="eyebrow">Software Engineer · London</div>
+    <h1>Hi, I'm <span>Hamza Zahoor</span></h1>
+    <div class="role">Full-Stack Developer</div>
+    <p class="lead">I build web applications and explore AI &amp; machine learning — turning ideas into clean, working software. Currently looking for a software development role where I can keep growing.</p>
+    <div class="chips">
+      <span class="chip">MSc Information Technology</span>
+      <span class="chip">Python · SQL</span>
+      <span class="chip">Full-Stack</span>
+    </div>
+    <div class="btn-row">
+      <a href="#projects" class="btn btn-primary">View My Work</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+      <div class="socials">
+        <!-- Replace GitHub URL with your own -->
+        <a href="https://github.com/your-username" title="GitHub" target="_blank">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 2.5-.34c.85 0 1.71.12 2.5.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/-hamxy-/" title="LinkedIn" target="_blank">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        </a>
+        <a href="mailto:mrhamxy@gmail.com" title="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about" class="reveal">
+  <div class="sec-head">
+    <div class="kicker">Who I Am</div>
+    <h2>About Me</h2>
+    <div class="bar"></div>
+  </div>
+  <div class="about-grid">
+    <div>
+      <p>I'm a London-based software engineer with a <strong>BSc in Software Engineering</strong> and an <strong>MSc in Information Technology</strong>. I build full-stack web applications and enjoy turning ideas into clean, working products.</p>
+      <p>My experience spans <strong>Java and Python development</strong>, working with databases, and collaborating in international, remote teams. I'm especially interested in <strong>AI and machine learning</strong> — including natural language processing and reinforcement learning — and I love picking up new technologies and solving hard problems.</p>
+      <p>Right now I'm looking for a software development role where I can keep growing and contribute to products that matter.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><span class="k">Location</span><span class="v">London, UK</span></div>
+      <div class="fact"><span class="k">Focus</span><span class="v">Full-Stack Dev</span></div>
+      <div class="fact"><span class="k">Interests</span><span class="v">AI / ML</span></div>
+      <div class="fact"><span class="k">Education</span><span class="v">MSc IT</span></div>
+      <div class="fact"><span class="k">Status</span><span class="v">Open to work</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="reveal">
+  <div class="sec-head">
+    <div class="kicker">What I Work With</div>
+    <h2>Skills &amp; Technologies</h2>
+    <div class="bar"></div>
+  </div>
+  <div class="skill-grid">
+    <div class="skill-card">
+      <h3><span class="dot"></span>Languages</h3>
+      <div class="tags">
+        <span class="tag">Java</span>
+        <span class="tag">Python</span>
+        <span class="tag">SQL</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3><span class="dot"></span>Development</h3>
+      <div class="tags">
+        <span class="tag">Full-Stack Web Development</span>
+        <span class="tag">Database Management</span>
+        <span class="tag">Version Control (Git)</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3><span class="dot"></span>Data &amp; AI / ML</h3>
+      <div class="tags">
+        <span class="tag">Natural Language Processing</span>
+        <span class="tag">Reinforcement Learning</span>
+        <span class="tag">Statistical Modelling</span>
+        <span class="tag">Data Visualisation</span>
+        <span class="tag">Unstructured Data</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3><span class="dot"></span>Tools &amp; Strengths</h3>
+      <div class="tags">
+        <span class="tag">Excel</span>
+        <span class="tag">Problem-Solving</span>
+        <span class="tag">Critical Analysis</span>
+        <span class="tag">Team Collaboration</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="reveal">
+  <div class="sec-head">
+    <div class="kicker">Where I've Worked</div>
+    <h2>Experience</h2>
+    <div class="bar"></div>
+  </div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-top">
+        <span class="tl-role">Junior Full Stack Developer</span>
+        <span class="tl-date">Jan 2023 – Present</span>
+      </div>
+      <div class="tl-org">VALUEANS · Remote (US-based)</div>
+      <p>Develop and maintain full-stack web applications as part of an international, fully remote team. Translate client and stakeholder requirements into working features, coordinate across time zones, and adapt quickly to new tools and technologies.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-top">
+        <span class="tl-role">Junior Java Developer</span>
+        <span class="tl-date">Apr 2022 – Jan 2023</span>
+      </div>
+      <div class="tl-org">Exagic (Pvt) Ltd · Islamabad, Pakistan</div>
+      <p>Built and tested software features in Java as part of a collaborative engineering team, developing strong foundations in how software products are designed, built and delivered.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="reveal">
+  <div class="sec-head">
+    <div class="kicker">Things I've Built</div>
+    <h2>Projects</h2>
+    <div class="bar"></div>
+  </div>
+  <!-- REPLACE the three cards below with your real projects. For each: a title, a 1–2 line description of what it does & what you built, the tech you used (tags), and links to the code (GitHub) and/or a live demo. Delete this note when done. -->
+  <div class="proj-note"><strong>Note to Hamza:</strong> these three cards are placeholders showing the format. Replace each with a real project — title, short description, tech used, and GitHub / live-demo links.</div>
+  <div class="proj-grid">
+    <div class="proj-card">
+      <div class="proj-banner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      </div>
+      <div class="proj-body">
+        <h3>Full-Stack Web App — [Your Project Title]</h3>
+        <p>One or two lines describing what the app does and what you built (e.g. a task-management app with user login, a REST API and a responsive front end).</p>
+        <div class="proj-tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">JavaScript</span></div>
+        <div class="proj-links">
+          <a href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>Code</a>
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>Live Demo</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-banner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10M12 2v10l7 7"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+      </div>
+      <div class="proj-body">
+        <h3>AI / ML Project — [Your Project Title]</h3>
+        <p>Describe a machine-learning project, e.g. an NLP text classifier or sentiment analyser — the problem it solves, the dataset, and the results you achieved.</p>
+        <div class="proj-tags"><span class="tag">Python</span><span class="tag">NLP</span><span class="tag">Statistical Modelling</span></div>
+        <div class="proj-links">
+          <a href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>Code</a>
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>Live Demo</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-banner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="4" width="3" height="14"/></svg>
+      </div>
+      <div class="proj-body">
+        <h3>Data Visualisation — [Your Project Title]</h3>
+        <p>Describe a data project — e.g. an interactive dashboard that visualises a dataset, the insights it surfaces, and the tools you used to build it.</p>
+        <div class="proj-tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Data Visualisation</span></div>
+        <div class="proj-links">
+          <a href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>Code</a>
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>Live Demo</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="reveal">
+  <div class="sec-head">
+    <div class="kicker">My Background</div>
+    <h2>Education</h2>
+    <div class="bar"></div>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="deg">MSc Information Technology</div>
+      <div class="uni">University of the West of Scotland, London Campus</div>
+      <div class="yr">2023 – 2024</div>
+    </div>
+    <div class="edu-card">
+      <div class="deg">BSc Software Engineering</div>
+      <div class="uni">COMSATS University Islamabad, Pakistan</div>
+      <div class="yr">2018 – 2022</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="reveal">
+  <div class="contact-wrap">
+    <div class="sec-head" style="margin-bottom:0;">
+      <div class="kicker">Get In Touch</div>
+      <h2>Let's Work Together</h2>
+    </div>
+    <p class="sub">I'm open to software development opportunities and always happy to connect. Feel free to reach out.</p>
+    <div class="contact-cards">
+      <a class="c-card" href="mailto:mrhamxy@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>
+        <div class="lbl">Email</div>
+        <div class="val">mrhamxy@gmail.com</div>
+      </a>
+      <a class="c-card" href="https://www.linkedin.com/in/-hamxy-/" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45z"/></svg>
+        <div class="lbl">LinkedIn</div>
+        <div class="val">/in/-hamxy-</div>
+      </a>
+    </div>
+    <a href="mailto:mrhamxy@gmail.com" class="btn btn-primary">Email Me</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 Hamza Zahoor · Designed &amp; built in London
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
